@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Registration Form</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #9ec3d9;
+    }
+
+    .container {
+      width: 900px;
+      margin: 40px auto;
+      display: flex;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .left, .right {
+      padding: 30px;
+      width: 50%;
+    }
+
+    .left {
+      background: #f5f5f5;
+    }
+
+    .right {
+      background: #4b3cc4;
+      color: white;
+     
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+      
+
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .row input {
+      width: 50%;
+    }
+
+    .error {
+      color: red;
+      font-size: 12px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px;
+      width: 150px;
+      border: none;
+      border-radius: 5px;
+      background: white;
+      color: #4b3cc4;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #terms {
+      margin-left: 0px;
+    }
+
+    input[type="checkbox"] {
+  width: auto;
+}
+  </style>
+</head>
+
+<body>
+
+<form onsubmit="return validateForm()">
+<div class="container">
+
+  <!-- LEFT SIDE -->
+  <div class="left">
+    <h2>General Information</h2>
+
+    <select id="title">
+      <option value="">Title</option>
+      <option>Mr</option>
+      <option>Ms</option>
+    </select>
+
+    <div class="row">
+      <input type="text" id="fname" placeholder="First Name">
+      <input type="text" id="lname" placeholder="Last Name">
+    </div>
+
+    <input type="text" id="position" placeholder="Position">
+    <input type="text" id="company" placeholder="Company">
+
+    <div class="row">
+      <input type="text" id="business" placeholder="Business Area">
+      <select id="employees">
+        <option value="">Employees</option>
+        <option>1-10</option>
+        <option>10-50</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="right">
+    <h2>Contact Details</h2>
+
+    <input type="text" id="street" placeholder="Street + Nr">
+    <input type="text" id="info" placeholder="Additional Information">
+
+    <div class="row">
+      <input type="text" id="zip" placeholder="Zip Code">
+      <input type="text" id="place" placeholder="Place">
+    </div>
+
+    <input type="text" id="country" placeholder="Country">
+
+    <div class="row">
+      <input type="text" id="code" placeholder="Code +">
+      <input type="text" id="phone" placeholder="Phone Number">
+    </div>
+
+    <input type="email" id="email" placeholder="Your Email">
+
+    <label>
+        <input type="checkbox" id="terms"> I accept Terms and Conditions
+    </label>
+
+    <div class="error" id="errorMsg"></div>
+
+    <button type="submit">REGISTER</button>
+  </div>
+
+</div>
+</form>
+
+<script>
+function validateForm() {
+  let fname = document.getElementById("fname").value.trim();
+  let lname = document.getElementById("lname").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let terms = document.getElementById("terms").checked;
+
+  let error = "";
+
+  // First Name
+  if (fname === "") {
+    error += "First Name is required<br>";
+  }
+
+  // Last Name
+  if (lname === "") {
+    error += "Last Name is required<br>";
+  }
+
+  // Email validation
+  let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+  if (!email.match(emailPattern)) {
+    error += "Enter valid Email<br>";
+  }
+
+  // Phone validation (numbers only)
+  let phonePattern = /^[0-9]{10}$/;
+  if (!phone.match(phonePattern)) {
+    error += "Enter valid 10-digit phone number<br>";
+  }
+
+  // Terms checkbox
+  if (!terms) {
+    error += "Accept Terms & Conditions<br>";
+  }
+
+  // Show errors
+  if (error !== "") {
+    document.getElementById("errorMsg").innerHTML = error;
+    return false;
+  }
+
+  alert("Form Submitted Successfully!");
+  return true;
+}
+</script>
+
+</body>
+</html>
